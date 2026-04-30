@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h2>Place Your Order</h2>
+<p>Select the golden watch you want and submit your order below.</p>
+
+<div class="product-grid">
+    {% for item in items %}
+    <div class="product">
+        <img src="{% static item.image %}" alt="{{ item.name }}">
+        <h3>{{ item.name }}</h3>
+        <p>${{ item.price }}</p>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="product_id" value="{{ item.id }}">
+            <input class="order-form" type="text" name="customer_name" placeholder="Your Name" required>
+            <input class="order-form" type="email" name="customer_email" placeholder="Your Email" required>
+            <input class="order-form" type="number" name="quantity" min="1" value="1" required>
+            <button class="order-button" type="submit">Order Now</button>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

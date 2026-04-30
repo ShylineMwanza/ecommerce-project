@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h1>WELCOME! This is SHY Golden Watch Zone!</h1>
+<h2>Nothing to worry about because SHY is there for those who appreciate luxury, style and sophistication in every detail</h2>
+<p>Discover timeless elegance with our collection of golden watches.
+    Crafted with precision and designed for style, each piece adds a
+    touch of luxury to any outfit. Whether for daily wear or special
+    occasions, our watches combine durability, accuracy, and
+    sophistication—perfect for those who value class and confidence.
+</p>
+
+<div class="showcase">
+    <img src="{% static 'images/watch1.jpg' %}" alt="Golden Watch 1">
+    <img src="{% static 'images/watch2.jpg' %}" alt="Golden Watch 2">
+    <img src="{% static 'images/watch3.jpg' %}" alt="Golden Watch 3">
+</div>
+{% endblock %}

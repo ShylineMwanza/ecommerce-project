@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h2>Our Golden Watches</h2>
+<p>Browse our luxurious watch collection below. To place an order, go to the <a href="/order/">Order</a> page.</p>
+
+<div class="product-grid">
+{% for item in items %}
+    <div class="product">
+        <img src="{% static item.image %}" alt="{{ item.name }}">
+        <h3>{{ item.name }}</h3>
+        <p>${{ item.price }}</p>
+    </div>
+{% endfor %}
+</div>
+
+{% endblock %}
